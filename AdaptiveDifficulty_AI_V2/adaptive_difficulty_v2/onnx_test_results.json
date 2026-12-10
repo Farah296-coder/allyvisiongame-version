@@ -1,0 +1,10 @@
+{
+  "engine": "ONNX Runtime",
+  "fixture_rows": 100,
+  "max_probability_difference": 2.086162567138672e-06,
+  "max_configuration_difference": 7.152557373046875e-07,
+  "test_rows": 12000,
+  "test_accuracy": 0.9825,
+  "guard_constraints_passed": true,
+  "onnx_checker": "passed"
+}

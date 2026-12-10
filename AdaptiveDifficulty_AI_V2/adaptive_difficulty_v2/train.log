@@ -1,0 +1,8 @@
+Random Forest validation F1 0.9475992261369974
+XGBoost validation F1 0.9507074241500446
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (35) reached and the optimization hasn't converged yet.
+  warnings.warn(
+Neural Network validation F1 0.958128262225974
+/opt/pyvenv/lib/python3.13/site-packages/sklearn/neural_network/_multilayer_perceptron.py:785: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (45) reached and the optimization hasn't converged yet.
+  warnings.warn(
+Neural network uses standard MatMul/Add/Relu/Softmax; validation best: Neural Network; macro-F1 difference 0.000000. Unity operator portability prioritized over tree ensemble operators.

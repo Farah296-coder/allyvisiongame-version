@@ -1,0 +1,161 @@
+{
+  "feature_order": [
+    "PlatformWidthMin",
+    "PlatformWidthMax",
+    "VerticalDistanceMin",
+    "VerticalDistanceMax",
+    "HorizontalDistanceMin",
+    "HorizontalDistanceMax",
+    "SuccessJumps",
+    "FailedJumps",
+    "AverageTimeOnPlatform"
+  ],
+  "features": [
+    {
+      "name": "PlatformWidthMin",
+      "definition": "Configured minimum platform width",
+      "unit": "Unity world units (not necessarily meters)",
+      "expected_range": [
+        0.5,
+        3.0
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "PlatformWidthMax",
+      "definition": "Configured maximum platform width",
+      "unit": "Unity world units (not necessarily meters)",
+      "expected_range": [
+        0.7,
+        3.5
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "VerticalDistanceMin",
+      "definition": "Configured minimum upward vertical distance",
+      "unit": "Unity world units (not necessarily meters)",
+      "expected_range": [
+        0.1,
+        2.3
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "VerticalDistanceMax",
+      "definition": "Configured maximum upward vertical distance",
+      "unit": "Unity world units (not necessarily meters)",
+      "expected_range": [
+        0.3,
+        2.8
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "HorizontalDistanceMin",
+      "definition": "Configured minimum absolute horizontal distance",
+      "unit": "Unity world units (not necessarily meters)",
+      "expected_range": [
+        0.0,
+        1.8
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "HorizontalDistanceMax",
+      "definition": "Configured maximum absolute horizontal distance",
+      "unit": "Unity world units (not necessarily meters)",
+      "expected_range": [
+        0.3,
+        3.5
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "SuccessJumps",
+      "definition": "Successful attempts in last ten valid slots",
+      "unit": "attempt count",
+      "expected_range": [
+        0,
+        10
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "FailedJumps",
+      "definition": "Failed attempts in last ten valid slots",
+      "unit": "attempt count",
+      "expected_range": [
+        0,
+        10
+      ],
+      "dtype": "float32"
+    },
+    {
+      "name": "AverageTimeOnPlatform",
+      "definition": "Mean valid standing time in last ten attempt slots",
+      "unit": "seconds",
+      "expected_range": [
+        0.1,
+        15.0
+      ],
+      "dtype": "float32"
+    }
+  ],
+  "window": 10,
+  "configuration_change_resets_window": true,
+  "count_constraint": "SuccessJumps + FailedJumps = 10",
+  "missing_time": "Ignore missing/out-of-range time; fallback 2.0 seconds if all invalid. Invalid outcomes suppress inference until full valid window.",
+  "scaling": "StandardScaler fitted on training only. Folded into ONNX first layer; feed raw values to ONNX.",
+  "range_status": "Prototype assumptions, not verified game physics.",
+  "label_rules": {
+    "up_threshold": 0.79,
+    "down_threshold": 0.48,
+    "time_weight": 0.065,
+    "target_time_seconds": 2,
+    "history_affects_step_magnitude_only": true,
+    "exploration_probability": 0.2,
+    "max_step": [
+      0.26,
+      0.3,
+      0.2,
+      0.26,
+      0.23,
+      0.33
+    ]
+  },
+  "label_mapping": {
+    "1": "Very Easy",
+    "2": "Easy",
+    "3": "Medium",
+    "4": "Hard",
+    "5": "Very Hard"
+  },
+  "continuous_geometry_anchors": {
+    "easy": [
+      2.2,
+      3.0,
+      0.3,
+      0.7,
+      0.1,
+      0.7
+    ],
+    "hard": [
+      0.65,
+      1.05,
+      1.7,
+      2.5,
+      1.4,
+      3.1
+    ]
+  },
+  "regression_targets": [
+    "NextPlatformWidthMin",
+    "NextPlatformWidthMax",
+    "NextVerticalDistanceMin",
+    "NextVerticalDistanceMax",
+    "NextHorizontalDistanceMin",
+    "NextHorizontalDistanceMax"
+  ],
+  "guard_required": true
+}

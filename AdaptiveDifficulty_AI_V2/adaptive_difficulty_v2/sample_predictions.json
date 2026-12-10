@@ -1,0 +1,59 @@
+[
+  {
+    "DifficultyLevel": 2,
+    "DifficultyName": "Easy",
+    "ClassifierLevel": 2,
+    "ClassProbabilities": [
+      3.14776158161057e-18,
+      0.9376828074455261,
+      0.06231715530157089,
+      1.66644115173753e-10,
+      1.6104545145424512e-21
+    ],
+    "Action": "Ease",
+    "PlatformWidthMin": 1.5572983026504517,
+    "PlatformWidthMax": 2.1947145462036133,
+    "VerticalDistanceMin": 0.7651939392089844,
+    "VerticalDistanceMax": 1.3298193216323853,
+    "HorizontalDistanceMin": 0.4668920636177063,
+    "HorizontalDistanceMax": 1.6073118448257446
+  },
+  {
+    "DifficultyLevel": 3,
+    "DifficultyName": "Medium",
+    "ClassifierLevel": 3,
+    "ClassProbabilities": [
+      1.5876001759606842e-29,
+      5.8601563601712314e-09,
+      1.0,
+      4.542549496278081e-12,
+      7.749775843778462e-24
+    ],
+    "Action": "Maintain",
+    "PlatformWidthMin": 1.399999976158142,
+    "PlatformWidthMax": 2.0,
+    "VerticalDistanceMin": 0.8999999761581421,
+    "VerticalDistanceMax": 1.5,
+    "HorizontalDistanceMin": 0.6000000238418579,
+    "HorizontalDistanceMax": 1.7999999523162842
+  },
+  {
+    "DifficultyLevel": 3,
+    "DifficultyName": "Medium",
+    "ClassifierLevel": 3,
+    "ClassProbabilities": [
+      7.015831297995768e-31,
+      1.0359661276812097e-17,
+      1.0,
+      1.510228830881033e-09,
+      5.2159602202764425e-20
+    ],
+    "Action": "Harder",
+    "PlatformWidthMin": 1.2743678092956543,
+    "PlatformWidthMax": 1.8440957069396973,
+    "VerticalDistanceMin": 1.0209169387817383,
+    "VerticalDistanceMax": 1.6686915159225464,
+    "HorizontalDistanceMin": 0.7606970071792603,
+    "HorizontalDistanceMax": 2.0349810123443604
+  }
+]

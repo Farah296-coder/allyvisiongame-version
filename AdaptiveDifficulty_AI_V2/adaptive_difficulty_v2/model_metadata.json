@@ -1,0 +1,160 @@
+{
+  "model": "Two MLPs in one ONNX graph: classifier and multi-output regressor",
+  "selection_reason": "Neural network uses standard MatMul/Add/Relu/Softmax; validation best: Neural Network; macro-F1 difference 0.000000. Unity operator portability prioritized over tree ensemble operators.",
+  "opset": 13,
+  "ir_version": 8,
+  "input": {
+    "name": "features",
+    "shape": [
+      "N",
+      9
+    ],
+    "dtype": "float32",
+    "scale": "raw; standardization folded into first layer"
+  },
+  "feature_order": [
+    "PlatformWidthMin",
+    "PlatformWidthMax",
+    "VerticalDistanceMin",
+    "VerticalDistanceMax",
+    "HorizontalDistanceMin",
+    "HorizontalDistanceMax",
+    "SuccessJumps",
+    "FailedJumps",
+    "AverageTimeOnPlatform"
+  ],
+  "labels": {
+    "1": "Very Easy",
+    "2": "Easy",
+    "3": "Medium",
+    "4": "Hard",
+    "5": "Very Hard"
+  },
+  "architecture": {
+    "classifier": [
+      9,
+      64,
+      64,
+      5
+    ],
+    "regressor": [
+      9,
+      64,
+      64,
+      6
+    ]
+  },
+  "window": 10,
+  "synthetic_only": true,
+  "sample_input": [
+    1.5783170461654663,
+    2.1556100845336914,
+    0.7791230082511902,
+    1.4044179916381836,
+    0.5644800066947937,
+    1.7218539714813232,
+    10.0,
+    0.0,
+    1.482118010520935
+  ],
+  "sample_expected_probabilities": [
+    1.5485400691433123e-31,
+    9.92153619799722e-16,
+    1.0,
+    2.903340003308774e-13,
+    2.123018414944516e-21
+  ],
+  "sample_expected_level": 3,
+  "outputs": [
+    {
+      "name": "probabilities",
+      "shape": [
+        "N",
+        5
+      ],
+      "dtype": "float32",
+      "decode": "argmax across columns + 1"
+    },
+    {
+      "name": "next_configuration",
+      "shape": [
+        "N",
+        6
+      ],
+      "dtype": "float32",
+      "order": [
+        "NextPlatformWidthMin",
+        "NextPlatformWidthMax",
+        "NextVerticalDistanceMin",
+        "NextVerticalDistanceMax",
+        "NextHorizontalDistanceMin",
+        "NextHorizontalDistanceMax"
+      ],
+      "postprocessing": "Required: policy.guard, then policy.level for final consistent class"
+    }
+  ],
+  "sample_expected_configuration": [
+    1.4500845670700073,
+    1.994912028312683,
+    0.902534008026123,
+    1.5743259191513062,
+    0.728028416633606,
+    1.9618412256240845
+  ],
+  "sample_guarded_configuration": [
+    1.4500845670700073,
+    1.994912028312683,
+    0.902534008026123,
+    1.5743259191513062,
+    0.728028416633606,
+    1.9618412256240845
+  ],
+  "version": "2.0",
+  "guard_required": true,
+  "final_difficulty": "Geometry-derived level after required guard; classifier prediction is auxiliary.",
+  "guard": {
+    "min_bounds": [
+      0.5,
+      0.7,
+      0.1,
+      0.3,
+      0.0,
+      0.3
+    ],
+    "max_bounds": [
+      3.0,
+      3.5,
+      2.3,
+      2.8,
+      1.8,
+      3.5
+    ],
+    "max_absolute_step": [
+      0.26,
+      0.3,
+      0.2,
+      0.26,
+      0.23,
+      0.33
+    ],
+    "easy_anchor": [
+      2.2,
+      3.0,
+      0.3,
+      0.7,
+      0.1,
+      0.7
+    ],
+    "hard_anchor": [
+      0.65,
+      1.05,
+      1.7,
+      2.5,
+      1.4,
+      3.1
+    ],
+    "score": "SuccessJumps/10 - 0.065 * clip(AverageTimeOnPlatform-2,-1,4)",
+    "direction": "harder if score>=0.79; easier if score<=0.48; otherwise unchanged",
+    "ordering": "If min > max, back off the more aggressive change; see policy.py"
+  }
+}
